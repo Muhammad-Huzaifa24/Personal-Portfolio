@@ -4,6 +4,7 @@ import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import Experiences from "../components/Experiences";
+import ProfessionalWork from "../components/ProfessionalWork";
 import Works from "../components/Works";
 import GitHubStats from "../components/GitHubStats";
 import Contact from "../components/Contact";
@@ -45,6 +46,7 @@ export default function Home({ githubStats }) {
 			<main className="max-w-7xl m-auto">
 				<Hero />
 				<Experiences />
+				<ProfessionalWork />
 				<Works />
 				<GitHubStats stats={githubStats} />
 				<Contact />

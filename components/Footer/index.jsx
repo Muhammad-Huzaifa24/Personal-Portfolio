@@ -12,10 +12,11 @@ const SOCIALS = [
 ];
 
 const NAV_LINKS = [
-	{ href: "#experiences", label: "Experience" },
-	{ href: "#projects",    label: "Projects" },
-	{ href: "#github",      label: "GitHub Stats" },
-	{ href: "#contact",     label: "Contact" },
+	{ href: "#experiences",  label: "Experience"       },
+	{ href: "#professional", label: "Professional Work" },
+	{ href: "#projects",     label: "Projects"         },
+	{ href: "#github",       label: "GitHub Stats"     },
+	{ href: "#contact",      label: "Contact"          },
 ];
 
 const QUICK_LINKS = [

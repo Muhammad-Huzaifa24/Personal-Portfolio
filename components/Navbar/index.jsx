@@ -7,15 +7,17 @@ import {
 	FaDownload,
 	FaGithub,
 	FaLayerGroup,
+	FaLaptopCode,
 } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { RESUME_DOWNLOAD_LINK } from "../../constants";
 
 const NAV_LINKS = [
-	{ href: "#experiences", label: "Experience", icon: FaBriefcase },
-	{ href: "#projects",    label: "Projects",   icon: FaProjectDiagram },
-	{ href: "#github",      label: "GitHub",     icon: FaGithub },
-	{ href: "#contact",     label: "Contact",    icon: FaEnvelope },
+	{ href: "#experiences",  label: "Experience", icon: FaBriefcase    },
+	{ href: "#professional", label: "Work",       icon: FaLaptopCode   },
+	{ href: "#projects",     label: "Projects",   icon: FaProjectDiagram },
+	{ href: "#github",       label: "GitHub",     icon: FaGithub       },
+	{ href: "#contact",      label: "Contact",    icon: FaEnvelope     },
 ];
 
 const Navbar = () => {

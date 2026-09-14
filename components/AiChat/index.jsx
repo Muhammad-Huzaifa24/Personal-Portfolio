@@ -10,10 +10,12 @@ const GREETING = {
 // Recruiter-focused preset questions
 const PRESETS = [
 	"What is Huzaifa's tech stack?",
-	"How many years of experience does he have?",
-	"What projects has he built?",
+	"What has he built professionally?",
 	"Where has he worked?",
+	"What did he build at TechClan?",
+	"What did he build at Viral Square?",
 	"Is he available for hire?",
+	"What are his personal projects?",
 	"How can I contact him?",
 ];
 
@@ -107,8 +109,8 @@ const AiChat = () => {
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
-	// Only show presets when no user message has been sent yet
-	const showPresets = messages.length === 1;
+	// Track whether conversation has started
+	const hasStarted = messages.length > 1;
 
 	// Auto-scroll to latest message
 	useEffect(() => {
@@ -219,29 +221,32 @@ const AiChat = () => {
 								<MessageBubble key={i} msg={msg} />
 							))}
 
-							{/* Preset chips — only before first user message */}
-							<AnimatePresence>
-								{showPresets && !loading && (
-									<motion.div
-										initial={{ opacity: 0, y: 8 }}
-										animate={{ opacity: 1, y: 0 }}
-										exit={{ opacity: 0, y: 4 }}
-										transition={{ duration: 0.2, delay: 0.15 }}
-										className="flex flex-wrap gap-2 pt-1"
-									>
+							{/* Preset chips — always visible, compact after first message */}
+							{!loading && (
+								<div className={`transition-all duration-300 ${hasStarted ? "pt-1 border-t border-white/5" : "pt-1"}`}>
+									{!hasStarted && (
+										<p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+											Quick questions
+										</p>
+									)}
+									<div className="flex flex-wrap gap-1.5">
 										{PRESETS.map((q) => (
 											<button
 												key={q}
 												onClick={() => send(q)}
 												disabled={loading}
-												className="rounded-full border border-teal-400/25 bg-teal-500/10 px-3 py-1.5 text-left text-xs font-medium text-teal-300 transition-colors hover:border-teal-400/50 hover:bg-teal-500/20 hover:text-teal-200 disabled:opacity-40"
+												className={`rounded-full border border-teal-400/25 bg-teal-500/10 text-left font-medium text-teal-300 transition-colors hover:border-teal-400/50 hover:bg-teal-500/20 hover:text-teal-200 disabled:opacity-40 ${
+													hasStarted
+														? "px-2 py-1 text-[10px]"
+														: "px-3 py-1.5 text-xs"
+												}`}
 											>
 												{q}
 											</button>
 										))}
-									</motion.div>
-								)}
-							</AnimatePresence>
+									</div>
+								</div>
+							)}
 
 							{loading && <TypingIndicator />}
 							<div ref={bottomRef} />
