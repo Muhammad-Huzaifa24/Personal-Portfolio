@@ -71,10 +71,14 @@ export async function getStaticProps() {
 	};
 
 	try {
+		const headers = process.env.GITHUB_TOKEN
+			? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+			: {};
+
 		const [userRes, reposRes] = await Promise.all([
-			fetch(`https://api.github.com/users/${GITHUB_USERNAME}`),
+			fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, {headers}),
 			fetch(
-				`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`
+				`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`, {headers}
 			),
 		]);
 
