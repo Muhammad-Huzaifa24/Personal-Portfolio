@@ -1,14 +1,10 @@
 import React from "react";
-import { FaLinkedinIn, FaGithub, FaInstagram, FaFacebookF, FaCode } from "react-icons/fa";
-import { SiX } from "react-icons/si";
+import { FaLinkedinIn, FaGithub, FaCode } from "react-icons/fa";
 import { SOCIAL_LINK, RESUME_LINK } from "../../constants";
 
 const SOCIALS = [
-	{ label: "LinkedIn",    href: SOCIAL_LINK.linkedIn,  icon: FaLinkedinIn },
-	{ label: "GitHub",      href: SOCIAL_LINK.github,    icon: FaGithub },
-	{ label: "Facebook",    href: SOCIAL_LINK.facebook,  icon: FaFacebookF },
-	{ label: "X (Twitter)", href: SOCIAL_LINK.twitter,   icon: SiX },
-	{ label: "Instagram",   href: SOCIAL_LINK.instagram, icon: FaInstagram },
+	{ label: "LinkedIn", href: SOCIAL_LINK.linkedIn, icon: FaLinkedinIn },
+	{ label: "GitHub",   href: SOCIAL_LINK.github,   icon: FaGithub },
 ];
 
 const NAV_LINKS = [

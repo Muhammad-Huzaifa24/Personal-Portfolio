@@ -6,14 +6,12 @@ import { RiProfileLine, RiContactsBookLine } from "react-icons/ri";
 import {
 	FaLinkedinIn,
 	FaGithub,
-	FaInstagram,
-	FaFacebookF,
 	FaJs,
 	FaReact,
 	FaNodeJs,
 	FaGitAlt,
 } from "react-icons/fa";
-import { SiX, SiNextdotjs, SiMongodb, SiExpress, SiTypescript, SiTailwindcss } from "react-icons/si";
+import { SiNextdotjs, SiMongodb, SiExpress, SiTypescript, SiTailwindcss } from "react-icons/si";
 import { TbApiApp } from "react-icons/tb";
 import { SOCIAL_LINK, RESUME_LINK } from "../../constants";
 
@@ -31,11 +29,8 @@ const TECH_STACK = [
 ];
 
 const SOCIALS = [
-	{ label: "GitHub", href: SOCIAL_LINK.github, icon: FaGithub },
+	{ label: "GitHub",   href: SOCIAL_LINK.github,   icon: FaGithub },
 	{ label: "LinkedIn", href: SOCIAL_LINK.linkedIn, icon: FaLinkedinIn },
-	{ label: "Facebook", href: SOCIAL_LINK.facebook, icon: FaFacebookF },
-	{ label: "Instagram", href: SOCIAL_LINK.instagram, icon: FaInstagram },
-	{ label: "X (Twitter)", href: SOCIAL_LINK.twitter, icon: SiX },
 ];
 
 const fadeUp = {
